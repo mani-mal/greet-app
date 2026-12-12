@@ -10,6 +10,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="greet", description="Print a greeting.")
     parser.add_argument("name", help="who to greet")
     parser.add_argument("--upper", action="store_true", help="shout the greeting")
+    parser.add_argument("--times", type=int, default=1, help="print the greeting this many times")
     return parser
 
 
@@ -24,7 +25,9 @@ def greet(name: str, upper: bool = False) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        print(greet(args.name, args.upper))
+        text = greet(args.name, args.upper)
+        for _ in range(args.times - 1):
+            print(text)
     except ValueError as error:
         print(f"error: {error}", flush=True)
         return 2
